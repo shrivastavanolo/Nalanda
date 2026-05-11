@@ -32,18 +32,21 @@
   {
    "fieldname": "from_date",
    "fieldtype": "Date",
-   "label": "From Date"
+   "label": "From Date",
+   "reqd": 1
   },
   {
    "fieldname": "to_date",
    "fieldtype": "Date",
-   "label": "To Date"
+   "label": "To Date",
+   "reqd": 1
   },
   {
    "default": "0",
    "fieldname": "paid",
    "fieldtype": "Check",
-   "label": "Paid"
+   "label": "Paid",
+   "reqd": 1
   },
   {
    "fieldname": "amended_from",
@@ -60,7 +63,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-05-11 13:18:05.758494",
+ "modified": "2026-05-11 15:27:46.350795",
  "modified_by": "Administrator",
  "module": "Nalanda",
  "name": "Library Membership",

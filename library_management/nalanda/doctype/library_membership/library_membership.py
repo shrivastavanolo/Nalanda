@@ -16,11 +16,11 @@ class LibraryMembership(Document):
 		from frappe.types import DF
 
 		amended_from: DF.Link | None
-		from_date: DF.Date | None
+		from_date: DF.Date
 		full_name: DF.Data | None
 		library_member: DF.Link
 		paid: DF.Check
-		to_date: DF.Date | None
+		to_date: DF.Date
 	# end: auto-generated types
 
 	def before_submit(self):
