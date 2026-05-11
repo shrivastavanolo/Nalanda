@@ -34,3 +34,6 @@ class LibraryMembership(Document):
 		)
 		if exists:
 			frappe.throw(f"Library Member {self.library_member} already has an active membership")
+
+		loan_period = frappe.get_single("Library Settings").loan_period
+		self.to_date = frappe.utils.add_days(self.from_date, loan_period or 30)

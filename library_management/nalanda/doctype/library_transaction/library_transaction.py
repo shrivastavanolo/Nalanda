@@ -24,6 +24,7 @@ class LibraryTransaction(Document):
 	def before_submit(self):
 		if self.type == "Issue":
 			self.validate_issue()
+			self.validate_max_issue_limit()
 			article = frappe.get_doc("Article", self.article)
 			article.status = "Issued"
 			article.save()
@@ -57,3 +58,16 @@ class LibraryTransaction(Document):
 		)
 		if not valid_membership:
 			frappe.throw("Library member does not have a valid membership")
+
+	def validate_max_issue_limit(self):
+		max_issued_articles = frappe.get_single("Library Settings").max_number_of_issued_articles
+		issued_count = frappe.db.count(
+			"Library Transaction",
+			{
+				"library_member": self.library_member,
+				"type": "Issue",
+				"docstatus": DocStatus.submitted(),
+			},
+		)
+		if issued_count >= max_issued_articles:
+			frappe.throw(f"Library member has already issued {max_issued_articles} articles, which is the maximum allowed.")
